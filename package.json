@@ -4,7 +4,6 @@
   "description": "GitHub Action for Stackage",
   "license": "ISC",
   "author": "Michael B. Gale",
-  "type": "module",
   "main": "lib/index.js",
   "scripts": {
     "check": "tsc --noEmit",
