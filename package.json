@@ -4,7 +4,7 @@
   "description": "GitHub Action for Stackage",
   "license": "ISC",
   "author": "Michael B. Gale",
-  "type": "commonjs",
+  "type": "module",
   "main": "lib/index.js",
   "scripts": {
     "check": "tsc --noEmit",
@@ -16,5 +16,8 @@
     "esbuild": "^0.28.2",
     "glob": "^13.0.6",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1"
   }
 }
