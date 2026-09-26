@@ -25,6 +25,9 @@ jobs:
         env:
           LATEST_LTS: ${{ steps.run.outputs.lts }}
           NIGHTLY_LTS: ${{ steps.run.outputs.nightly }}
+          MINOR_VERSIONS: ${{ steps.run.outputs.versions }}
         run: |
           echo "Latest: $LATEST_LTS"
           echo "Nightly: $NIGHTLY_LTS"
+          echo "-----"
+          echo "$MINOR_VERSIONS" | jq

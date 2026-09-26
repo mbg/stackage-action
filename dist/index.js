@@ -19520,13 +19520,26 @@ function setOutput(name, value) {
 // lib/index.js
 async function getLatestResolvers() {
   const response = await fetch("https://stackage-haddock.haskell.org/snapshots.json");
-  return response.json();
+  if (response.status === 200) {
+    const data = await response.json();
+    if (typeof data !== "object" || data === null) {
+      throw new Error(`Expected the response to be an object, but got ${typeof data}`);
+    }
+    return data;
+  } else {
+    throw new Error(`Couldn't fetch snapshots (status ${response.status}): ${response.text()}`);
+  }
 }
 async function main() {
   const resolvers = await getLatestResolvers();
-  console.log(resolvers);
+  const latestMinorVersions = {
+    ...resolvers
+  };
+  delete latestMinorVersions.lts;
+  delete latestMinorVersions.nightly;
   setOutput("lts", resolvers.lts);
   setOutput("nightly", resolvers.nightly);
+  setOutput("versions", JSON.stringify(latestMinorVersions));
 }
 void main();
 /*! Bundled license information:

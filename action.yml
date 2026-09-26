@@ -5,6 +5,10 @@ outputs:
     description: "The latest LTS resolver"
   nightly:
     description: "The latest nightly resolver"
+  versions:
+    description: |
+      A stringified JSON object mapping major LTS versions to their
+      latest minor versions.
 runs:
   using: node24
   main: "./dist/index.js"
