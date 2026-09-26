@@ -1,5 +1,10 @@
 name: stackage-action
 description: "GitHub Action for Stackage"
+outputs:
+  lts:
+    description: "The latest LTS resolver"
+  nightly:
+    description: "The latest nightly resolver"
 runs:
   using: node24
   main: "./dist/index.js"
