@@ -33,3 +33,11 @@ jobs:
           echo "Nightly: $NIGHTLY_LTS"
           echo "-----"
           echo "$MINOR_VERSIONS" | jq
+
+      - name: "Extract resolver versions"
+        id: resolvers
+        env:
+          MINOR_VERSIONS: ${{ steps.run.outputs.versions }}
+        run: |
+          RESOLVERS=$(echo "$MINOR_VERSIONS" | jq -c 'to_entries | map (.value)')
+          echo "resolvers=$RESOLVERS" >> $GITHUB_OUTPUT
