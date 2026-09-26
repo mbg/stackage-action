@@ -1,0 +1,5 @@
+name: stackage-action
+description: "GitHub Action for Stackage"
+runs:
+  using: node24
+  main: "./dist/index.js"
