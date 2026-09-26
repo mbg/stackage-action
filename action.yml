@@ -1,5 +1,16 @@
 name: stackage-action
 description: "GitHub Action for Stackage"
+inputs:
+  noOlderThan:
+    required: false
+    description: |
+      If specified, the results returned in the `versions` output
+      are filtered to resolvers that are at least the version
+      specified as input. Accepts inputs with or without `lts-`
+      prefix. For example, `lts-9`, `lts-9.1`, `9`, `9.1`.
+
+      All resolvers returned by the API are included in `versions`
+      if this input is not specified.
 outputs:
   lts:
     description: "The latest LTS resolver"

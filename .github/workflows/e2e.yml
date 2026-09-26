@@ -20,6 +20,8 @@ jobs:
       - name: "Run action"
         id: run
         uses: ./
+        with:
+          noOlderThan: lts-8
 
       - name: "Print outputs"
         env:
