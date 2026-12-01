@@ -12,7 +12,7 @@
     "build": "npm run compile && node build.mjs"
   },
   "devDependencies": {
-    "@types/node": "^26.6.3",
+    "@types/node": "^26.6.7",
     "@types/semver": "^7.8.0",
     "esbuild": "^0.28.2",
     "glob": "^13.0.6",
@@ -20,6 +20,6 @@
   },
   "dependencies": {
     "@actions/core": "^3.0.1",
-    "semver": "^7.8.5"
+    "semver": "^7.8.6"
   }
 }
